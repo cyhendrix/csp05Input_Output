@@ -31,7 +31,7 @@ print("|       /\\           |")
 print("|      /  \\          |")
 signature = str.format("|{0:^20.10}|", artist)
 print(signature)
-print("+--------------------+")</textarea><div class="challenge"><b>Your Turn:</b> Replace the picture with your own 3–5 line character art. Keep the centered signature and 10-character maximum.</div><div class="controls"><button class="run" onclick="runCode(10)">▶ Run Code</button></div><div id="f10" class="feedback"></div><div id="o10" class="console">Output will appear here.</div></section><section id="chapter5Results" class="intro" hidden style="background:white;border:0;border-radius:16px;padding:24px;box-shadow:0 3px 12px #0001"><h2 style="color:#48216e">Results</h2><div style="display:flex;gap:8px;margin:16px 0"><div style="background:#efe3fa;border-radius:10px;padding:14px;min-width:130px"><strong id="chapter5ChecksCount">0 / 11</strong><div>Checks completed</div></div><div style="background:#efe3fa;border-radius:10px;padding:14px"><strong id="chapter5ScorePercent">0%</strong><div>Score</div></div></div><p id="chapter5ResultSummary" hidden></p><p id="chapter5SubmissionNote">Answer every question correctly to submit your grade.</p><button id="chapter5SubmitGrade" class="begin-button" type="button" disabled style="margin:12px 8px 0 0">Submit Grade</button><button id="chapter5ResetAll" class="begin-button" type="button" style="background:white;color:#922b43;border:1px solid #b97a87;margin-top:12px">Clear Saved Information</button></section></main><footer>Chapter 05 • Input and Output • Interactive Practice Lab</footer><script>let pyodide=null;const originals={};for(let i=1;i<=10;i++)originals[i]=document.getElementById('c'+i).value;const original9b=document.getElementById('c9b').value;let part9={a:false,b:false};async function startPython(){try{pyodide=await loadPyodide();document.getElementById('pythonStatus').textContent='✓ Python is ready'}catch(e){document.getElementById('pythonStatus').textContent='Python could not load — refresh'}}startPython();async function execute(code,out){out.classList.remove('error');out.textContent='Running...';if(!pyodide){out.textContent='Python is still loading.';return false}let buffer=[];pyodide.setStdout({batched:s=>buffer.push(s)});pyodide.setStderr({batched:s=>buffer.push(s)});pyodide.globals.set('js_prompt',m=>window.prompt(m)||'');await pyodide.runPythonAsync('import builtins\nbuiltins.input=lambda prompt="": js_prompt(prompt)');try{await pyodide.runPythonAsync(code);out.textContent=buffer.join('\n')||'(Program finished with no printed output.)';return true}catch(e){out.classList.add('error');out.textContent=e.toString();return false}}const codePassed={};
+print("+--------------------+")</textarea><div class="challenge"><b>Your Turn:</b> Replace the picture with your own 3–5 line character art. Keep the centered signature and 10-character maximum.</div><div class="controls"><button class="run" onclick="runCode(10)">▶ Run Code</button></div><div id="f10" class="feedback"></div><div id="o10" class="console">Output will appear here.</div></section><section id="chapter5Results" class="intro" hidden style="background:white;border:0;border-radius:16px;padding:24px;box-shadow:0 3px 12px #0001"><h2 style="color:#48216e">Results</h2><div style="display:flex;gap:8px;margin:16px 0"><div style="background:#efe3fa;border-radius:10px;padding:14px;min-width:130px"><strong id="chapter5ChecksCount">0 / 11</strong><div>Checks completed</div></div><div style="background:#efe3fa;border-radius:10px;padding:14px"><strong id="chapter5ScorePercent">0%</strong><div>Score</div></div></div><p id="chapter5ResultSummary" hidden></p><p id="chapter5SubmissionNote">Answer every question correctly to submit your grade.</p><button id="chapter5SubmitGrade" class="begin-button" type="button" disabled style="margin:12px 8px 0 0">Submit Grade</button><button id="chapter5ResetAll" class="begin-button" type="button" style="background:white;color:#922b43;border:1px solid #b97a87;margin-top:12px">Clear Saved Information</button></section></main><footer>Chapter 05 • Input and Output • Interactive Practice Lab</footer><script>let pyodide=null;const originals={};for(let i=1;i<=10;i++)originals[i]=document.getElementById('c'+i).value;const original9b=document.getElementById('c9b').value;let part9={a:localStorage.getItem('csp05-locked-9a')==='correct',b:localStorage.getItem('csp05-locked-9b')==='correct'};async function startPython(){try{pyodide=await loadPyodide();document.getElementById('pythonStatus').textContent='✓ Python is ready'}catch(e){document.getElementById('pythonStatus').textContent='Python could not load — refresh'}}startPython();async function execute(code,out){out.classList.remove('error');out.textContent='Running...';if(!pyodide){out.textContent='Python is still loading.';return false}let buffer=[];pyodide.setStdout({batched:s=>buffer.push(s)});pyodide.setStderr({batched:s=>buffer.push(s)});pyodide.globals.set('js_prompt',m=>window.prompt(m)||'');await pyodide.runPythonAsync('import builtins\nbuiltins.input=lambda prompt="": js_prompt(prompt)');try{await pyodide.runPythonAsync(code);out.textContent=buffer.join('\n')||'(Program finished with no printed output.)';return true}catch(e){out.classList.add('error');out.textContent=e.toString();return false}}const codePassed={};
 function validateCoding(n,code){
  const original=originals[n];
  if(code.trim()===original.trim())return 'Make the changes described in Your Turn before checking your code.';
@@ -40,7 +40,7 @@ function validateCoding(n,code){
  if(n===10&&((code.match(/\bprint\s*\(/g)||[]).length<5||!/\^20\.10/.test(code)))return 'Create your own character art with 3–5 lines and keep the centered, 10-character signature.';
  return '';
 }
-const codingPassed={};
+const codingPassed={};for(const id of ['1','2','3','4','5','6','7','8','9','9b','10'])codingPassed[id]=localStorage.getItem('csp05-code-verified-'+id)==='1';
 function codeMeetsDirections(n){
  const code=(document.getElementById('c'+n)?.value||'');
  const original=originals[n]||'';
@@ -261,7 +261,7 @@ f.className='feedback '+(correct?'correct':'wrong');
 if(correct&&id!=='9a'&&id!=='9b'&&localStorage.getItem('csp05-code-verified-'+id)==='1')completeLab(Number(id));
 if(finished&&(id==='9a'||id==='9b')){
 part9[id.slice(-1)]=true;
-if(part9.a&&part9.b&&localStorage.getItem('csp05-code-verified-9')==='1'&&localStorage.getItem('csp05-code-verified-9b')==='1')completeLab(9);
+if(localStorage.getItem('csp05-locked-9a')==='correct'&&localStorage.getItem('csp05-locked-9b')==='correct'&&localStorage.getItem('csp05-code-verified-9')==='1'&&localStorage.getItem('csp05-code-verified-9b')==='1')completeLab(9);
 }
 return true;
 }
@@ -275,11 +275,13 @@ const previousReset=resetCode;
 resetCode=function(n){previousReset(n);const id=String(n);if(locks[id]){const q=fieldIds(id).question;if(q)q.querySelectorAll('input,button.check').forEach(el=>el.disabled=true);const f=document.getElementById('f'+id);if(f){const correct=localStorage.getItem('csp05-locked-'+id)==='correct';f.textContent=correct?'✓ Correct! Answer locked.':'✗ Both attempts used. Answer locked.';f.className='feedback '+(correct?'correct':'wrong')}}};
 const previousReset9b=reset9b;
 reset9b=function(){previousReset9b()};
+for(const id of ['1','2','3','4','5','6','7','8']){if(localStorage.getItem('csp05-locked-'+id)==='correct'&&localStorage.getItem('csp05-code-verified-'+id)==='1')completeLab(Number(id));}if(part9.a&&part9.b&&codingPassed[9]&&codingPassed['9b'])completeLab(9);
 Object.keys(attempts).forEach(id=>{
 if(localStorage.getItem('csp05-locked-'+id)==='correct'){
 locks[id]=true;
 const {question}=fieldIds(id);
-if(question)question.querySelectorAll('input,button.check').forEach(el=>el.disabled=true);
+if(question){question.hidden=false;question.querySelectorAll('input,button.check').forEach(el=>el.disabled=true);}
+const feedback=document.getElementById('f'+id);if(feedback){feedback.textContent='✓ Correct! Answer locked.';feedback.className='feedback correct';}
 }
 });
 })();
@@ -310,7 +312,7 @@ function refreshResults(){
  const sent=localStorage.getItem('csp05-grade-submitted')==='1';
  submit.hidden=sent;
  submit.disabled=!state.all;
- if(!sent)note.textContent=state.all?'All activities finished. Submit your score below.':'Finish every question (correct or two checks used) and both coding challenges to submit your grade.';
+ if(!sent)note.textContent=state.all?'All activities finished. Submit your score below.':'Finish all 10 practices, including both parts of Practice 9, to submit your grade.';
  reset.hidden=false;
  if(sent)note.textContent='Grade submission was sent. Please verify it appears in your grade tracker before resetting.';
 }
@@ -319,7 +321,7 @@ const observer=new MutationObserver(refreshResults);
 observer.observe(document.getElementById('progressText'),{childList:true,characterData:true,subtree:true});
 submit.addEventListener('click',function(){
  const state=graded();
- if(!state.all){note.textContent='Not ready to submit: '+state.done+' of 10 practices completed. Answer every question (correct or after two tries) and run both coding challenges successfully.';note.scrollIntoView({behavior:'smooth',block:'center'});return;}
+ if(!state.all){note.textContent='Not ready to submit: '+state.done+' of 10 practices completed. Complete any remaining practices, including both parts of Practice 9.';note.scrollIntoView({behavior:'smooth',block:'center'});return;}
  let student;
  try{student=JSON.parse(localStorage.getItem('csp05-student-info')||'null')}catch(e){}
  if(!student||!student.first||!student.last||!student.period){note.textContent='Student information is missing. Please return to the first page.';return;}
